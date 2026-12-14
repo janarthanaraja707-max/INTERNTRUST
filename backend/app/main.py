@@ -3,6 +3,24 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 # =========================
+# DATABASE CONFIGURATION
+# =========================
+
+from app.database.connection import Base, engine
+
+# Import all models so SQLAlchemy registers them
+from app.models.user import User
+from app.models.student_profile import StudentProfile
+from app.models.company import Company
+from app.models.internship import Internship
+from app.models.application import Application
+from app.models.saved_internship import SavedInternship
+from app.models.review import Review
+from app.models.report import Report
+from app.models.verification_log import VerificationLog
+
+
+# =========================
 # API ROUTERS
 # =========================
 
@@ -33,11 +51,30 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://your-frontend-domain.com"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# =========================
+# DATABASE INITIALIZATION
+# =========================
+
+@app.on_event("startup")
+def initialize_database():
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("Database tables created successfully!")
+        print(f"Database connected: {engine.dialect.name}")
+
+    except Exception as error:
+        print(f"Database initialization failed: {error}")
+        raise
 
 
 # =========================
@@ -62,7 +99,8 @@ app.include_router(applications_router)
 def home():
     return {
         "message": "Welcome to InternTrust API!",
-        "status": "Running"
+        "status": "Running",
+        "database": engine.dialect.name
     }
 
 
@@ -72,6 +110,21 @@ def home():
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    from sqlalchemy import text
+
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        return {
+            "status": "healthy",
+            "database": "connected",
+            "database_type": engine.dialect.name
+        }
+
+    except Exception as error:
+        return {
+            "status": "unhealthy",
+            "database": "disconnected",
+            "error": str(error)
+        }
