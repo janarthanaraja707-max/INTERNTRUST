@@ -6,32 +6,32 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 
-# Check whether a PostgreSQL database URL is configured
+# Database configuration
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
-    # Normalize PostgreSQL URLs for the psycopg driver
+    # Normalize PostgreSQL URL for psycopg2-binary
     if DATABASE_URL.startswith("postgres://"):
         DATABASE_URL = DATABASE_URL.replace(
             "postgres://",
-            "postgresql+psycopg://",
+            "postgresql+psycopg2://",
             1
         )
     elif DATABASE_URL.startswith("postgresql://"):
         DATABASE_URL = DATABASE_URL.replace(
             "postgresql://",
-            "postgresql+psycopg://",
+            "postgresql+psycopg2://",
             1
         )
 
-    # Public deployment: PostgreSQL
+    # Production: PostgreSQL (Neon)
     engine = create_engine(
         DATABASE_URL,
         pool_pre_ping=True,
     )
 
 else:
-    # Local development: Existing SQLite database
+    # Local development: SQLite
     DATABASE_PATH = (
         Path(__file__).resolve().parents[2] / "interntrust.db"
     )
