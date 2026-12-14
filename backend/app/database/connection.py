@@ -6,17 +6,17 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 
-# Database configuration
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
-    # Normalize PostgreSQL URL for psycopg2-binary
+    # Use the installed psycopg2-binary driver
     if DATABASE_URL.startswith("postgres://"):
         DATABASE_URL = DATABASE_URL.replace(
             "postgres://",
             "postgresql+psycopg2://",
             1
         )
+
     elif DATABASE_URL.startswith("postgresql://"):
         DATABASE_URL = DATABASE_URL.replace(
             "postgresql://",
@@ -24,14 +24,13 @@ if DATABASE_URL:
             1
         )
 
-    # Production: PostgreSQL (Neon)
     engine = create_engine(
         DATABASE_URL,
         pool_pre_ping=True,
     )
 
 else:
-    # Local development: SQLite
+    # SQLite for local development
     DATABASE_PATH = (
         Path(__file__).resolve().parents[2] / "interntrust.db"
     )
@@ -44,7 +43,6 @@ else:
     )
 
 
-# Database session
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
@@ -56,7 +54,6 @@ class Base(DeclarativeBase):
     pass
 
 
-# Database dependency
 def get_db():
     db = SessionLocal()
     try:
