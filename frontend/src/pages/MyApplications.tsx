@@ -56,7 +56,7 @@ function MyApplications() {
     const fetchApplications = async () => {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8001/applications/my",
+          "https://interntrust.onrender.com/applications/my",
           {
             headers: {
               Authorization: `Bearer ${token}`,

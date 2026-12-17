@@ -67,7 +67,7 @@ function StudentProfile() {
   const fetchProfile = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8001/student-profile/",
+        "https://interntrust.onrender.com/student-profile/",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -135,7 +135,7 @@ function StudentProfile() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8001/student-profile/",
+        "https://interntrust.onrender.com/student-profile/",
         {
           method: profile ? "PUT" : "POST",
           headers: {

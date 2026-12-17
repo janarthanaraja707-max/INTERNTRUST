@@ -42,7 +42,7 @@ function InternshipDetails() {
     async function fetchInternshipDetails() {
       try {
         const response = await fetch(
-          `http://127.0.0.1:8001/public/internships/${id}`
+          `https://interntrust.onrender.com/public/internships/${id}`
         );
 
         if (!response.ok) {
@@ -86,7 +86,7 @@ function InternshipDetails() {
     try {
       setSubmitting(true);
 
-      const response = await fetch("http://127.0.0.1:8001/applications/", {
+      const response = await fetch("https://interntrust.onrender.com/applications/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

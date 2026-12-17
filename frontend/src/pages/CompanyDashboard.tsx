@@ -118,7 +118,7 @@ function CompanyDashboard() {
       setError("");
 
       const response = await fetch(
-        "http://127.0.0.1:8001/internships/",
+        "https://interntrust.onrender.com/internships/",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -163,7 +163,7 @@ function CompanyDashboard() {
       setApplicationError("");
 
       const response = await fetch(
-        "http://127.0.0.1:8001/applications/company",
+        "https://interntrust.onrender.com/applications/company",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -250,7 +250,7 @@ function CompanyDashboard() {
       setSuccess("");
 
       const response = await fetch(
-        "http://127.0.0.1:8001/internships/",
+        "https://interntrust.onrender.com/internships/",
         {
           method: "POST",
           headers: {
@@ -314,7 +314,7 @@ function CompanyDashboard() {
       setApplicationError("");
 
       const response = await fetch(
-        `http://127.0.0.1:8001/applications/${applicationId}/status`,
+        `https://interntrust.onrender.com/applications/${applicationId}/status`,
         {
           method: "PATCH",
           headers: {
